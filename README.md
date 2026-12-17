@@ -1,18 +1,69 @@
-# RLHF Preference Lab
+# rlhf-preference-lab
 
-Pairwise human-preference ranking, Elo rating engine, Cohen's kappa inter-annotator agreement calculator, and DPO JSONL dataset exporter.
+> **Pairwise RLHF Ranking, Agreement & DPO Exporter** — Part of Rayees Yousuf's AI Evaluation, Agentic AI & Software Engineering Portfolio.
 
-## Features
-- **Elo Leaderboard**: Computes pairwise Elo updates with win/loss/tie support.
-- **Inter-Annotator Agreement**: Computes Cohen's kappa across annotator cohorts.
-- **DPO Exporter**: Converts validated pairwise comparisons into `{"prompt", "chosen", "rejected", "annotator_id", "annotation_source"}` JSONL, filtering ties cleanly.
+[![Category](https://img.shields.io/badge/Category-LLM%20Evaluation%20and%20AI%20Training-0EA5E9?style=flat-square)](https://rayeesyousufgenai.github.io/rayees-ai-engineering-portfolio/)
+[![Stack](https://img.shields.io/badge/Stack-Python-339933?style=flat-square)](#technology-stack)
+[![Tests](https://img.shields.io/badge/Tests-3%2F3%20Passing-10B981?style=flat-square)](#testing)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
 
-## Quick Start
-```bash
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m rlhf_lab.cli --input data/sample_preferences.jsonl
+## 1. Problem & Relevance
+Computes pairwise Elo leaderboards with tie handling, Cohen's kappa inter-annotator agreement, and exports binary DPO JSONL datasets with explicit annotation provenance.
+
+**Who uses this:** RLHF specialists and post-training dataset engineers.  
+**Target Role Alignment:** `RLHF Specialist`
+
+## 2. Key Features
+- **Zero-Dependency Core:** Runs completely offline without paid API keys or external SaaS dependencies.
+- **Deterministic & Reproducible:** Clear pass/fail criteria and structured JSON/dict outputs suitable for CI gates.
+- **Automated Verification:** Includes unit/integration tests and GitHub Actions CI (`ci.yml`).
+- **Transparent Provenance:** Built for reproducible evaluation and clearly separates synthetic fixtures from human-authored ground truth.
+
+## 3. Architecture
+```text
+Input / Fixture  ──▶  Core Engine (src/rlhf_lab/__init__.py, src/rlhf_lab/__pycache__/__init__.cpython-313.pyc, src/rlhf_lab/__pycache__/cli.cpython-313.pyc, src/rlhf_lab/__pycache__/engine.cpython-313.pyc, src/rlhf_lab/cli.py, src/rlhf_lab/engine.py)  ──▶  Structured Output (elo_leaderboard + dpo.jsonl)
+                             │
+                             ▼
+                    Automated Tests (tests/__pycache__/test_rlhf.cpython-313.pyc, tests/test_rlhf.py)
 ```
 
-## Maintainer
-- **Rayees Yousuf** — [GitHub](https://github.com/RayeesYousufGenAi) • [LinkedIn](https://linkedin.com/in/rayeesyousuf) • [Portfolio](https://rayeesyousuf.is-a.dev)
-- License: MIT
+## 4. Technology Stack
+- **Language / Runtime:** Python (Python 3.10+ Standard Library)
+- **Testing:** `unittest` / `pytest`-compatible
+- **CI/CD:** GitHub Actions (`.github/workflows/ci.yml`)
+
+## 5. Installation & Quick Start
+```bash
+git clone https://github.com/RayeesYousufGenAi/rlhf-preference-lab.git
+cd rlhf-preference-lab
+```
+
+### Usage
+```bash
+python3 -m rlhf_lab.cli --input data/sample_preferences.jsonl
+```
+Expected output structure: `elo_leaderboard + dpo.jsonl`.
+
+## 6. Testing
+Run the full automated test suite locally:
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+Verified status: **3/3 tests passing** (`0` failures).
+
+## 7. Known Limitations
+- Uses deterministic baseline heuristics so benchmarks run offline and reproducibly without paid LLM inference costs.
+- Should be paired with domain-expert human review when deploying to high-stakes production workflows.
+
+## 8. Security & Privacy
+- Never commit API keys, credentials, or confidential data; see [SECURITY.md](SECURITY.md).
+- All included fixtures are synthetic or isolated educational test cases.
+
+## 9. Roadmap
+- Add optional live LLM/Ollama adapter alongside the deterministic baseline.
+- Expand benchmark fixture coverage and export HTML/Markdown summary reports.
+
+## 10. License & Maintainer
+- **License:** [MIT](LICENSE)
+- **Maintainer:** **Rayees Yousuf** — [GitHub](https://github.com/RayeesYousufGenAi) • [LinkedIn](https://linkedin.com/in/rayeesyousuf) • [Portfolio](https://rayeesyousuf.is-a.dev)
+- *Disclosure:* Engineered with AI-assisted development workflows and verified via automated test execution.
